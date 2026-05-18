@@ -7,7 +7,6 @@ import IncomeExpenseChart from '@/components/charts/IncomeExpenseChart'
 import CategoryBreakdownChart from '@/components/charts/CategoryBreakdownChart'
 import { useDashboardMetrics } from '@/hooks/useDashboardMetrics'
 import { useUIStore } from '@/store/uiStore'
-import { formatCurrency } from '@/lib/formatters'
 
 export default function Dashboard() {
   const { selectedPeriod } = useUIStore()

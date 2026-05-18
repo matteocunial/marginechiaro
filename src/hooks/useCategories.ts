@@ -12,12 +12,13 @@ export function useCategories() {
     if (!user) return
 
     async function fetchCategories() {
+      if (!user) return
       setLoading(true)
       try {
         const { data, error } = await supabase
           .from('categories')
           .select('*')
-          .eq('user_id', user.id!)
+          .eq('user_id', user.id)
           .order('sort_order', { ascending: true })
 
         if (error) throw error

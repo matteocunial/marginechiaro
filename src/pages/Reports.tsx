@@ -3,14 +3,13 @@ import PageLayout from '@/components/layout/PageLayout'
 import Button from '@/components/shared/Button'
 import Card from '@/components/shared/Card'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
-import { formatCurrency } from '@/lib/formatters'
 import { generateReportPDF } from '@/lib/pdf'
 import { useAuth } from '@/hooks/useAuth'
 import { Download, FileText, Calendar } from 'lucide-react'
 import { toast } from 'sonner'
 
 export default function Reports() {
-  const [loading, setLoading] = useState(false)
+  const [loading] = useState(false)
   const [reportType, setReportType] = useState<'monthly' | 'annual'>('monthly')
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth())
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear())

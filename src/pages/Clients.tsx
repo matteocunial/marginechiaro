@@ -8,24 +8,13 @@ import Badge from '@/components/shared/Badge'
 import { useClients } from '@/hooks/useClients'
 import { useIncome } from '@/hooks/useIncome'
 import { formatCurrency } from '@/lib/formatters'
-import { toast } from 'sonner'
 import { Plus, Mail, Phone, Building } from 'lucide-react'
 
 export default function Clients() {
-  const { clients, loading, addClient, deleteClient } = useClients()
+  const { clients, loading } = useClients()
   const { income } = useIncome()
   const [showForm, setShowForm] = useState(false)
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Sei sicuro di voler eliminare questo cliente?')) {
-      try {
-        await deleteClient(id)
-        toast.success('Cliente eliminato')
-      } catch (error) {
-        toast.error('Errore durante l\'eliminazione')
-      }
-    }
-  }
 
   // Calculate client stats
   const clientsWithStats = clients.map((client: any) => {

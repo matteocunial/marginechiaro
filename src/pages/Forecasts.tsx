@@ -1,13 +1,10 @@
-import { useState } from 'react'
 import PageLayout from '@/components/layout/PageLayout'
 import Card from '@/components/shared/Card'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import { TrendingUp } from 'lucide-react'
 
 export default function Forecasts() {
-  const [loading, setLoading] = useState(false)
-
-  if (loading) {
+  if (false) {
     return (
       <PageLayout breadcrumb="Previsioni">
         <div className="flex items-center justify-center py-12">

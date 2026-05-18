@@ -13,35 +13,40 @@ export function useDashboardMetrics(period: string = 'month') {
     if (!user) return
 
     async function fetchMetrics() {
+      if (!user) return
       setLoading(true)
       try {
         const dateRange = getDateRangeForPeriod(period)
         
-        // Fetch income entries for current period
-        const { data: incomeData, error: incomeError } = await supabase
-          .from('income_entries')
-          .select('amount, date')
-          .eq('user_id', user.id!)
-          .gte('date', dateRange.start.toISOString().split('T')[0])
-          .lte('date', dateRange.end.toISOString().split('T')[0])
+        // Fetch income and expense entries for current period
+        const [incomeRes, expenseRes] = await Promise.all([
+          supabase
+            .from('income_entries')
+            .select('amount, date')
+            .eq('user_id', user.id)
+            .gte('date', dateRange.start.toISOString().split('T')[0])
+            .lte('date', dateRange.end.toISOString().split('T')[0]),
+          supabase
+            .from('expense_entries')
+            .select('amount, date')
+            .eq('user_id', user.id)
+            .gte('date', dateRange.start.toISOString().split('T')[0])
+            .lte('date', dateRange.end.toISOString().split('T')[0])
+        ])
+
+        const incomeData = incomeRes.data
+        const incomeError = incomeRes.error
+        const expenseData = expenseRes.data
+        const expenseError = expenseRes.error
 
         if (incomeError) throw incomeError
-
-        // Fetch expense entries for current period
-        const { data: expenseData, error: expenseError } = await supabase
-          .from('expense_entries')
-          .select('amount, date')
-          .eq('user_id', user.id!)
-          .gte('date', dateRange.start.toISOString().split('T')[0])
-          .lte('date', dateRange.end.toISOString().split('T')[0])
-
         if (expenseError) throw expenseError
 
         // Fetch pending invoices
         const { data: pendingData, error: pendingError } = await supabase
           .from('income_entries')
           .select('amount, status, expected_date, amount_collected')
-          .eq('user_id', user.id!)
+          .eq('user_id', user.id)
           .in('status', ['pending', 'partial'])
 
         if (pendingError) throw pendingError

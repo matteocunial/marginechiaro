@@ -12,12 +12,13 @@ export function useExpenses() {
     if (!user) return
 
     async function fetchExpenses() {
+      if (!user) return
       setLoading(true)
       try {
         const { data, error } = await supabase
           .from('expense_entries')
           .select('*')
-          .eq('user_id', user.id!)
+          .eq('user_id', user.id)
           .order('date', { ascending: false })
 
         if (error) throw error

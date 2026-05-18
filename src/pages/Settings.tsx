@@ -3,7 +3,6 @@ import PageLayout from '@/components/layout/PageLayout'
 import Button from '@/components/shared/Button'
 import Card from '@/components/shared/Card'
 import Input from '@/components/shared/Input'
-import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import { useAuth } from '@/hooks/useAuth'
 import { toast } from 'sonner'
 import { User, Building2, Shield, Palette, Trash2 } from 'lucide-react'
@@ -13,7 +12,7 @@ type SettingsTab = 'profile' | 'company' | 'security' | 'preferences'
 export default function Settings() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('profile')
   const [loading, setLoading] = useState(false)
-  const { user, profile, signOut } = useAuth()
+  const { user, profile } = useAuth()
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault()

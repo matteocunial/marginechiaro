@@ -12,12 +12,13 @@ export function useIncome() {
     if (!user) return
 
     async function fetchIncome() {
+      if (!user) return
       setLoading(true)
       try {
         const { data, error } = await supabase
           .from('income_entries')
           .select('*')
-          .eq('user_id', user.id!)
+          .eq('user_id', user.id)
           .order('date', { ascending: false })
 
         if (error) throw error

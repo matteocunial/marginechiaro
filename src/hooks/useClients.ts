@@ -12,12 +12,13 @@ export function useClients() {
     if (!user) return
 
     async function fetchClients() {
+      if (!user) return
       setLoading(true)
       try {
         const { data, error } = await supabase
           .from('clients')
           .select('*')
-          .eq('user_id', user.id!)
+          .eq('user_id', user.id)
           .order('name', { ascending: true })
 
         if (error) throw error
