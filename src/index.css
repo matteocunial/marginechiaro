@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0f0f0f;
+  --bg-surface: #1a1a1a;
+  --bg-elevated: #242424;
+  --border: #2e2e2e;
+  --border-strong: #404040;
+
+  --text-primary: #f0f0ef;
+  --text-secondary: #8a8a87;
+  --text-tertiary: #555552;
+
+  --accent: #5c6ac4;
+  --accent-hover: #4a58b5;
+  --accent-muted: #5c6ac420;
+
+  --success: #22c55e;
+  --success-muted: #22c55e18;
+  --warning: #f59e0b;
+  --warning-muted: #f59e0b18;
+  --danger: #ef4444;
+  --danger-muted: #ef444418;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+.light {
+  --bg-base: #ffffff;
+  --bg-surface: #f8f8f8;
+  --bg-elevated: #f0f0f0;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-tertiary: #9a9a9a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  .transition-fast {
+    transition: all 150ms ease;
+  }
+}
